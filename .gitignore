@@ -4,6 +4,7 @@
 *.tfstate.*
 *.tfvars
 *.tfvars.json
+!*.tfvars.example
 crash.log
 target/
 !.mvn/wrapper/maven-wrapper.jar
@@ -16,7 +17,6 @@ target/
 # .tfstate files
 *.tfstate
 *.tfstate.*
-*.terraform.lock.*
 
 ### IDE ###
 .idea/
@@ -46,3 +46,11 @@ bin/
 __pycache__/
 *.pyc
 smoke-test-results.xml
+
+### Keys and cloud credentials ###
+*.pem
+*.key
+*.ppk
+*accessKeys*.csv
+*credentials*.csv
+.aws/
