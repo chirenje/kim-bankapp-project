@@ -1,4 +1,6 @@
 terraform {
+  required_version = ">= 1.10.0"
+
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -6,17 +8,19 @@ terraform {
     }
   }
 
-  backend "s3" {
-    bucket       = "team11-digital-banking-tfstate-275755767148-eu-west-3"
-    key          = "team11/network/terraform.tfstate"
-    region       = "eu-west-3"
-    profile      = "team11"
-    encrypt      = true
-    use_lockfile = true
-  }
+  # Partial backend config: the details come from backend.hcl at init time
+  backend "s3" {}
 }
 
 provider "aws" {
-  region  = "eu-west-3"
-  profile = "team11"
+  region = var.aws_region # from variables.tf, not hard-coded
+
+  default_tags {
+    tags = {
+      Project   = "bankappkim"
+      Owner     = "kim"
+      ManagedBy = "Terraform"
+    }
+  }
 }
+
