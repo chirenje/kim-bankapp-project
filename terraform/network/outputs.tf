@@ -37,3 +37,14 @@ output "private_route_table_id" {
   description = "ID of the private route table"
   value       = aws_route_table.private.id
 }
+
+output "bastion_sg_id" {
+  description = "ID of the bastion security group"
+  value       = aws_security_group.bastion.id
+}
+
+output "application_sg_id" {
+  description = "ID of the application security group"
+  value       = aws_security_group.application.id
+}
+
