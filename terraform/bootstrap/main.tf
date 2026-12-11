@@ -1,15 +1,12 @@
-# Identify the Team 11 AWS account
+# Identify the Bankappkim AWS account
 data "aws_caller_identity" "current" {}
 
 # Create the shared Terraform state bucket
 resource "aws_s3_bucket" "terraform_state" {
-  bucket = "team11-digital-banking-tfstate-${data.aws_caller_identity.current.account_id}-eu-west-3"
+  bucket = "bankappkim-tfstate-${data.aws_caller_identity.current.account_id}-eu-west-3"
 
-  tags = {
-    Name      = "team11-digital-banking-terraform-state"
-    Project   = "Digital Banking Application"
-    Team      = "Team 11"
-    ManagedBy = "Terraform"
+  lifecycle {
+    prevent_destroy = true
   }
 }
 
@@ -44,6 +41,6 @@ resource "aws_s3_bucket_public_access_block" "terraform_state" {
 }
 
 output "state_bucket_name" {
-  description = "Shared S3 bucket for Team 11 Terraform state"
+  description = "Shared S3 bucket for Bankappkim Terraform state"
   value       = aws_s3_bucket.terraform_state.id
 }

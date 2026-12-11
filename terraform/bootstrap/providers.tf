@@ -1,4 +1,5 @@
 terraform {
+  required_version = ">= 1.10.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -8,6 +9,12 @@ terraform {
 }
 
 provider "aws" {
-  region  = "eu-west-3"
-  profile = "team11"
+  region = "eu-west-3"
+  default_tags {
+    tags = {
+      Project   = "bankappkim"
+      Owner     = "kim"
+      ManagedBy = "Terraform"
+    }
+  }
 }
