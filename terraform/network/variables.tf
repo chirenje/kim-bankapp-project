@@ -39,3 +39,8 @@ variable "bastion_ssh_cidr" {
   }
 }
 
+variable "public_key_path" {
+  description = "Path to the SSH public key uploaded to AWS (private key stays on the admin's machine)"
+  type        = string
+  default     = "~/.ssh/bankappkim.pub"
+}

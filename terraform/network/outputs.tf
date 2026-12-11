@@ -78,3 +78,7 @@ output "nexus_sg_id" {
   value       = aws_security_group.nexus.id
 }
 
+output "key_pair_name" {
+  description = "Name of the EC2 key pair (use as key_name on instances)"
+  value       = aws_key_pair.main.key_name
+}
