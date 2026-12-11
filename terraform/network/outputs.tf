@@ -32,3 +32,8 @@ output "nat_public_ip" {
   description = "Public IP of the NAT gateway (outbound IP of private servers)"
   value       = aws_eip.nat.public_ip
 }
+
+output "private_route_table_id" {
+  description = "ID of the private route table"
+  value       = aws_route_table.private.id
+}
