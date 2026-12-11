@@ -48,3 +48,33 @@ output "application_sg_id" {
   value       = aws_security_group.application.id
 }
 
+output "ansible_sg_id" {
+  description = "ID of the Ansible security group"
+  value       = aws_security_group.ansible.id
+}
+
+output "alb_sg_id" {
+  description = "ID of the ALB security group"
+  value       = aws_security_group.alb.id
+}
+
+output "rds_sg_id" {
+  description = "ID of the RDS security group"
+  value       = aws_security_group.rds.id
+}
+
+output "jenkins_sg_id" {
+  description = "ID of the Jenkins security group"
+  value       = aws_security_group.jenkins.id
+}
+
+output "sonarqube_sg_id" {
+  description = "ID of the SonarQube security group"
+  value       = aws_security_group.sonarqube.id
+}
+
+output "nexus_sg_id" {
+  description = "ID of the Nexus security group"
+  value       = aws_security_group.nexus.id
+}
+
