@@ -1,0 +1,9 @@
+#!/bin/bash
+# BANKKIM-12: Docker host first boot. Docker itself is installed by Ansible, not here.
+set -euo pipefail
+
+dnf -y update
+hostnamectl set-hostname ${hostname}
+
+# Let the Ansible control node log in with its own key
+echo "${ansible_public_key}" >> /home/ec2-user/.ssh/authorized_keys

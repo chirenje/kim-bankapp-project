@@ -12,7 +12,7 @@ with `terraform_remote_state`; nothing is copied by hand.
 
 ## Prerequisites
 - `terraform/network` applied (this folder reads its outputs)
-- SSH key at `~/.ssh/bankappkim` (permissions 600)
+- SSH key at `~/.ssh/bankappkim`
 - Your current IP in `terraform/network/terraform.tfvars`
 
 ## Deploy

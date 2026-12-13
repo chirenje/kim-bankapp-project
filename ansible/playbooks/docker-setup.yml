@@ -1,0 +1,34 @@
+---
+# BANKKIM-12: prepare every Docker host (packages, service, user, folder)
+- name: Install and configure Docker on all Docker hosts
+  hosts: docker_hosts
+  become: true
+
+  tasks:
+    - name: Install Docker and the Docker SDK for Python (from the OS repo)
+      ansible.builtin.dnf:
+        name:
+          - docker
+          - python3-docker
+        state: present
+
+    - name: Start Docker now and on every boot
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Let ec2-user run docker commands
+      ansible.builtin.user:
+        name: ec2-user
+        groups: docker
+        append: true
+
+    - name: Create the app folder
+      ansible.builtin.file:
+        path: /opt/bankapp
+        state: directory
+        owner: ec2-user
+        group: ec2-user
+        mode: "0750"
+        

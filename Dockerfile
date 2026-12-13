@@ -6,6 +6,11 @@
 FROM eclipse-temurin:17-jre-jammy
 
 ARG JAR_FILE=target/bankapp.jar
+ARG VERSION=dev
+ARG GIT_COMMIT=unknown
+LABEL org.opencontainers.image.title="bankapp" \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.revision="${GIT_COMMIT}"
 
 ENV SPRING_PROFILES_ACTIVE=prod \
     JAVA_OPTS="-XX:MaxRAMPercentage=75.0"
@@ -25,8 +30,7 @@ RUN sed -i 's|http://archive\.ubuntu\.com/ubuntu|http://eu-west-3.ec2.archive.ub
     && groupadd --system bankapp \
     && useradd --system --gid bankapp --home /app bankapp
 
-COPY ${JAR_FILE} /app/bankapp.jar
-RUN chown -R bankapp:bankapp /app
+COPY --chown=bankapp:bankapp ${JAR_FILE} /app/bankapp.jar
 USER bankapp
 
 EXPOSE 8080
