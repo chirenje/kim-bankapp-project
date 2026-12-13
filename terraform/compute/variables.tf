@@ -21,3 +21,21 @@ variable "bastion_instance_type" {
   type        = string
   default     = "t3.micro"
 }
+variable "ansible_instance_type" {
+  description = "Instance size for the Ansible control node"
+  type        = string
+  default     = "t3.micro"
+}
+
+variable "docker_instance_type" {
+  description = "Instance size for the Docker hosts (Spring Boot needs ~1 GB+ RAM)"
+  type        = string
+  default     = "t3.small"
+}
+
+variable "ansible_public_key_path" {
+  description = "Public key that the Ansible control node uses to reach the Docker hosts"
+  type        = string
+  default     = "~/.ssh/bankappkim-ansible.pub"
+}
+
