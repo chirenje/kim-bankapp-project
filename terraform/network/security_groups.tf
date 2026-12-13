@@ -107,11 +107,11 @@ resource "aws_security_group" "rds" {
   vpc_id      = aws_vpc.main.id
 
   ingress {
-    description     = "MySQL from app servers"
+    description     = "MySQL from staging app servers only"
     from_port       = 3306
     to_port         = 3306
     protocol        = "tcp"
-    security_groups = [aws_security_group.application.id]
+    security_groups = [aws_security_group.app_staging.id]
   }
 
   egress {
@@ -271,4 +271,13 @@ resource "aws_security_group" "ansible" {
   }
 
   tags = { Name = "${var.project_name}-ansible-sg" }
+}
+
+# BANKKIM-52: marks STAGING app servers only. No rules of its own: RDS trusts this SG.
+resource "aws_security_group" "app_staging" {
+  name        = "${var.project_name}-app-staging-sg"
+  description = "Marks staging app servers; staging RDS allows MySQL from this SG"
+  vpc_id      = aws_vpc.main.id
+
+  tags = { Name = "${var.project_name}-app-staging-sg" }
 }

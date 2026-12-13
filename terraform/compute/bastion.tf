@@ -22,7 +22,7 @@ resource "aws_instance" "bastion" {
 
   # Don't rebuild the bastion every time AWS publishes a new AMI
   lifecycle {
-    ignore_changes = [ami]
+    ignore_changes = [ami, user_data]
   }
 
   tags = {

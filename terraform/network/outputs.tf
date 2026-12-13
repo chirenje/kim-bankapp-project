@@ -82,3 +82,9 @@ output "key_pair_name" {
   description = "Name of the EC2 key pair (use as key_name on instances)"
   value       = aws_key_pair.main.key_name
 }
+
+output "app_staging_sg_id" {
+  description = "ID of the staging app SG (attached to the staging Docker host)"
+  value       = aws_security_group.app_staging.id
+}
+

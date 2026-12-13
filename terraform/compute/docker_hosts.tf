@@ -12,7 +12,7 @@ resource "aws_instance" "docker" {
   ami                    = data.aws_ssm_parameter.al2023.value
   instance_type          = var.docker_instance_type
   subnet_id              = local.network.private_subnet_ids[each.value.subnet_index]
-  vpc_security_group_ids = [local.network.application_sg_id]
+  vpc_security_group_ids = each.key == "staging" ? [local.network.application_sg_id, local.network.app_staging_sg_id] : [local.network.application_sg_id]
   key_name               = local.network.key_pair_name
   iam_instance_profile   = aws_iam_instance_profile.ec2_ssm.name
 
@@ -33,7 +33,7 @@ resource "aws_instance" "docker" {
   }
 
   lifecycle {
-    ignore_changes = [ami]
+    ignore_changes = [ami, user_data]
   }
 
   tags = {
